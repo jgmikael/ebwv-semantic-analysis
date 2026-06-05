@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EU Business Wallet Vocabulary - Comprehensive semantic analysis comparing PoX, PowerOfAttorney, and NCBV models">
+    <title>EBWV Semantic Analysis - EU Business Wallet Vocabulary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🇪🇺 EBWV Semantic Analysis</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#comparison">Comparison</a>
+                <a href="#recommendations">Recommendations</a>
+                <a href="#implementation">Implementation</a>
+                <a href="https://github.com/jgmikael/ebwv-semantic-analysis" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>EU Business Wallet Vocabulary</h1>
+            <h2>Semantic Analysis & Model Comparison</h2>
+            <p class="lead">Comprehensive review of mandate/authorization vocabularies for production-ready W3C Verifiable Credentials</p>
+            <div class="hero-meta">
+                <span class="badge">📊 24 Concepts Analyzed</span>
+                <span class="badge">🔍 3 Models Compared</span>
+                <span class="badge">✅ Production-Ready Recommendations</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="overview" class="section">
+            <div class="container">
+                <h2>Executive Summary</h2>
+                <div class="cards">
+                    <div class="card highlight">
+                        <h3>✅ Strong Foundation</h3>
+                        <p>NCBV (Nordic Core Business Vocabulary) provides production-proven mandate semantics deployed in Finnish and Nordic systems.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Key Recommendations</h3>
+                        <ul>
+                            <li><strong>Mandate</strong> (not PowerOfAttorney/Proxy)</li>
+                            <li><strong>Mandator/Mandatee</strong> (not Principal/Attorney)</li>
+                            <li><strong>Representation Rule</strong> (NCBV's 3-tier model)</li>
+                            <li><strong>Agent</strong> (upper class for Person/LegalEntity)</li>
+                        </ul>
+                    </div>
+                    <div class="card warning">
+                        <h3>🔧 Critical Gaps</h3>
+                        <ul>
+                            <li>W3C VC properties (validFrom, credentialStatus)</li>
+                            <li>JSON-LD @context for VC issuance</li>
+                            <li>SHACL shapes for validation</li>
+                            <li>Revocation mechanism integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>📅 Timeline & Budget</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Weeks</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">€50-70K</div>
+                            <div class="stat-label">Budget</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Phases</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="section bg-light">
+            <div class="container">
+                <h2>Source Model Comparison</h2>
+                <p class="section-intro">Three models analyzed: PoX Diagram, General PowerOfAttorney, and NCBV</p>
+                
+                <div class="table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>PoX Diagram</th>
+                                <th>General PowerOfAttorney</th>
+                                <th>NCBV</th>
+                                <th class="recommended">✅ Recommended</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="aspect"><strong>Root Class</strong></td>
+                                <td>Proxy</td>
+                                <td>PowerOfAttorney</td>
+                                <td>Mandate</td>
+                                <td class="recommended"><strong>Mandate</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Focus</strong></td>
+                                <td>Proxy/delegation mechanism</td>
+                                <td>Legal instrument/document</td>
+                                <td>Authority grant (any type)</td>
+                                <td class="recommended">Authority grant</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Production Status</strong></td>
+                                <td>Conceptual</td>
+                                <td>Detailed design</td>
+                                <td class="highlight">Production (Finland/Nordics)</td>
+                                <td class="recommended">Production-proven</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Mandator Term</strong></td>
+                                <td>Mandator</td>
+                                <td>Principal</td>
+                                <td>hasMandator</td>
+                                <td class="recommended"><strong>Mandator</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Mandatee Term</strong></td>
+                                <td>NaturalEntityProxy / LegalEntityProxy</td>
+                                <td>Attorney</td>
+                                <td>mandatee</td>
+                                <td class="recommended"><strong>Mandatee</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Agent Abstraction</strong></td>
+                                <td>Separate entity classes</td>
+                                <td>Person / Legal_entity</td>
+                                <td class="highlight">Agent (upper class)</td>
+                                <td class="recommended">Agent</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Representation Rules</strong></td>
+                                <td>Weak (cardinality only)</td>
+                                <td>Assignment_rule (moderate)</td>
+                                <td class="highlight">RepresentationRule (3 types)</td>
+                                <td class="recommended">NCBV model</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Rule Complexity</strong></td>
+                                <td>Simple</td>
+                                <td>Medium (alone/jointly/majority)</td>
+                                <td class="highlight">High (Boolean, quantifiers)</td>
+                                <td class="recommended">High</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Scope Modeling</strong></td>
+                                <td>ProxyPowerScope</td>
+                                <td>Scope (good)</td>
+                                <td class="highlight">Scope (power + appliesToObject)</td>
+                                <td class="recommended">NCBV model</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Restrictions</strong></td>
+                                <td>Constraints</td>
+                                <td>Restriction, Financial_restriction</td>
+                                <td class="highlight">Restriction + RestrictionType</td>
+                                <td class="recommended">NCBV typed model</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Evidence/Source</strong></td>
+                                <td>EvidenceURI, EvidenceDescription</td>
+                                <td>Document, is_documented_in</td>
+                                <td class="highlight">Source hierarchy (4 types)</td>
+                                <td class="recommended">NCBV Source hierarchy</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Delegation Support</strong></td>
+                                <td class="negative">No</td>
+                                <td class="negative">No</td>
+                                <td class="positive">Yes (MandateTransfer)</td>
+                                <td class="recommended">Yes</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Geographic Scope</strong></td>
+                                <td>IssuingCountry, GeographicalScope</td>
+                                <td>Jurisdiction, Region</td>
+                                <td>hasGeographicalScope → Location</td>
+                                <td class="recommended">NCBV model</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Identifier</strong></td>
+                                <td>EUID, PersonalAdministrativeNumber</td>
+                                <td>Identification</td>
+                                <td class="highlight">Identifier (typed with scheme)</td>
+                                <td class="recommended">NCBV typed model</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>W3C VC Integration</strong></td>
+                                <td class="negative">None</td>
+                                <td class="negative">None</td>
+                                <td class="negative">None</td>
+                                <td class="recommended warning-cell">ADD (critical gap)</td>
+                            </tr>
+                            <tr>
+                                <td class="aspect"><strong>Overall Assessment</strong></td>
+                                <td>Good structure, weak rules</td>
+                                <td>Good legal model, limited</td>
+                                <td class="highlight">Excellent, production-proven</td>
+                                <td class="recommended"><strong>NCBV + W3C VC</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="legend">
+                    <h4>Legend</h4>
+                    <div class="legend-items">
+                        <span class="legend-item"><span class="dot recommended"></span> Recommended approach</span>
+                        <span class="legend-item"><span class="dot highlight"></span> Strong feature</span>
+                        <span class="legend-item"><span class="dot positive"></span> Present</span>
+                        <span class="legend-item"><span class="dot negative"></span> Absent</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recommendations" class="section">
+            <div class="container">
+                <h2>Key Recommendations</h2>
+                
+                <div class="recommendation-grid">
+                    <div class="recommendation-card priority-critical">
+                        <div class="priority-badge">CRITICAL</div>
+                        <h3>Adopt Core Terminology</h3>
+                        <ul>
+                            <li><strong>Mandate</strong> as root class (neutral, comprehensive)</li>
+                            <li><strong>Mandator/Mandatee</strong> (clear, symmetric)</li>
+                            <li><strong>Agent</strong> upper class (person, legal entity, AI)</li>
+                            <li><strong>Representation Rule</strong> (proven complexity)</li>
+                        </ul>
+                        <div class="timeline">Week 1</div>
+                    </div>
+
+                    <div class="recommendation-card priority-critical">
+                        <div class="priority-badge">CRITICAL</div>
+                        <h3>W3C VC Integration</h3>
+                        <ul>
+                            <li>Add <code>validFrom</code>, <code>validUntil</code> properties</li>
+                            <li>Define <code>credentialSubject</code> structure</li>
+                            <li>Implement <code>credentialStatus</code> for revocation</li>
+                            <li>Create JSON-LD <code>@context</code></li>
+                        </ul>
+                        <div class="timeline">Week 1-2</div>
+                    </div>
+
+                    <div class="recommendation-card priority-high">
+                        <div class="priority-badge">HIGH</div>
+                        <h3>SHACL Validation</h3>
+                        <ul>
+                            <li>Create shapes for Mandate structure</li>
+                            <li>Define RepresentationRule constraints</li>
+                            <li>Validate required properties</li>
+                            <li>Test against examples</li>
+                        </ul>
+                        <div class="timeline">Week 2-3</div>
+                    </div>
+
+                    <div class="recommendation-card priority-high">
+                        <div class="priority-badge">HIGH</div>
+                        <h3>Example Credentials</h3>
+                        <ul>
+                            <li>CEO signatory rights</li>
+                            <li>Procurement mandate (€50K limit)</li>
+                            <li>Tax filing authorization</li>
+                            <li>Composite representation rules</li>
+                        </ul>
+                        <div class="timeline">Week 3</div>
+                    </div>
+
+                    <div class="recommendation-card priority-medium">
+                        <div class="priority-badge">MEDIUM</div>
+                        <h3>Documentation</h3>
+                        <ul>
+                            <li>Implementation guide</li>
+                            <li>Use case documentation</li>
+                            <li>API reference</li>
+                            <li>Integration examples</li>
+                        </ul>
+                        <div class="timeline">Week 5</div>
+                    </div>
+
+                    <div class="recommendation-card priority-medium">
+                        <div class="priority-badge">MEDIUM</div>
+                        <h3>Stakeholder Review</h3>
+                        <ul>
+                            <li>NCBV Working Group</li>
+                            <li>W3C VC Community</li>
+                            <li>eIDAS 2.0 / EU DG DIGIT</li>
+                            <li>Member state authorities</li>
+                        </ul>
+                        <div class="timeline">Week 6-8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="implementation" class="section bg-light">
+            <div class="container">
+                <h2>Implementation Roadmap</h2>
+                
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h3>Phase 1: Core Vocabulary</h3>
+                            <p class="phase-duration">Week 1-2 | Effort: Medium</p>
+                            <ul>
+                                <li>Create <code>ebwv-core.ttl</code> importing NCBV</li>
+                                <li>Define W3C VC extension properties</li>
+                                <li>Map NCBV equivalences</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h3>Phase 2: Examples</h3>
+                            <p class="phase-duration">Week 3 | Effort: Low</p>
+                            <ul>
+                                <li>CEO mandate credential</li>
+                                <li>Procurement mandate with restrictions</li>
+                                <li>Tax filing authorization</li>
+                                <li>Composite representation rules</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h3>Phase 3: Validation & Testing</h3>
+                            <p class="phase-duration">Week 4 | Effort: Medium</p>
+                            <ul>
+                                <li>SHACL validation testing</li>
+                                <li>JSON Schema generation</li>
+                                <li>Interoperability testing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h3>Phase 4: Documentation</h3>
+                            <p class="phase-duration">Week 5 | Effort: High</p>
+                            <ul>
+                                <li>Implementation guide</li>
+                                <li>Use case documentation</li>
+                                <li>API reference</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">5</div>
+                        <div class="timeline-content">
+                            <h3>Phase 5: Stakeholder Review</h3>
+                            <p class="phase-duration">Week 6-8 | Effort: Medium</p>
+                            <ul>
+                                <li>NCBV Working Group review</li>
+                                <li>W3C VC community feedback</li>
+                                <li>eIDAS 2.0 alignment check</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">6</div>
+                        <div class="timeline-content">
+                            <h3>Phase 6: Production Pilot</h3>
+                            <p class="phase-duration">Week 9-12 | Effort: High</p>
+                            <ul>
+                                <li>Finnish pilot (Suomi.fi integration)</li>
+                                <li>Swedish pilot (Mina Ombud integration)</li>
+                                <li>Cross-border procurement use case</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-box">
+                    <h3>💰 Budget Estimate</h3>
+                    <div class="budget-breakdown">
+                        <div class="budget-item">
+                            <span class="budget-label">Development (6 weeks)</span>
+                            <span class="budget-amount">€30,000 - €40,000</span>
+                        </div>
+                        <div class="budget-item">
+                            <span class="budget-label">Pilot (4 weeks)</span>
+                            <span class="budget-amount">€20,000 - €30,000</span>
+                        </div>
+                        <div class="budget-item total">
+                            <span class="budget-label">Total</span>
+                            <span class="budget-amount">€50,000 - €70,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta">
+            <div class="container text-center">
+                <h2>Ready to Start?</h2>
+                <p class="lead">The analysis is complete. NCBV provides a strong foundation, and W3C VC integration is the critical next step.</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/jgmikael/ebwv-semantic-analysis" class="btn btn-primary" target="_blank">
+                        📁 View Full Analysis on GitHub
+                    </a>
+                    <a href="https://iri.suomi.fi/model/ncbv/" class="btn btn-secondary" target="_blank">
+                        🔗 Explore NCBV Vocabulary
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>Semantic analysis for EU Business Wallet Vocabulary (EBWV), comparing PoX, PowerOfAttorney, and NCBV models.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://github.com/jgmikael/ebwv-semantic-analysis">GitHub Repository</a></li>
+                        <li><a href="https://iri.suomi.fi/model/ncbv/">NCBV Vocabulary</a></li>
+                        <li><a href="https://www.w3.org/TR/vc-data-model-2.0/">W3C VC Data Model 2.0</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Analysis Date</h4>
+                    <p>June 5, 2026</p>
+                    <p class="footer-meta">Generated from comprehensive review of 24 concepts across 3 source models</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EBWV Semantic Analysis | Published under open analysis framework</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
